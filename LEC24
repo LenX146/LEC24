@@ -1,0 +1,141 @@
+#include <iostream>
+#include <algorithm>
+#include <limits>
+
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+
+    const int SIZE = 7;
+    int arr[SIZE];
+
+    auto initializeArray = [&]() {
+        cout << "\n[ + ] Инициализация массива:\n";
+        for (int i = 0; i < SIZE; ++i) {
+            cout << "[ + ] Инициализация | ячейка " << i << ": ";
+            cin >> arr[i];
+        }
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        };
+
+    cout << "[ + ] Инициализация | ячейка 0: 8\n";
+    arr[0] = 8;
+    cout << "[ + ] Инициализация | ячейка 1: 120\n";
+    arr[1] = 120;
+    for (int i = 2; i < SIZE; ++i) {
+        arr[i] = 0;
+    }
+
+    int choice = 0;
+    while (true) {
+        cout << "\n[ + ] Настройки массива:\n";
+        cout << "[ 1 ] Сортировка по возрастанию\n";
+        cout << "[ 2 ] Сортировка по убыванию\n";
+        cout << "[ 3 ] Перемножить массив\n";
+        cout << "[ 4 ] Сложить массив\n";
+        cout << "[ 5 ] Разделить массив\n";
+        cout << "[ 6 ] Обнулить массив\n";
+        cout << "\n[ 9 ] Задать новые значения массиву\n";
+        cout << "[ 0 ] Выход\n";
+        cout << "[ + ] Ввод: ";
+        cin >> choice;
+
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Ошибка ввода. Попробуйте снова.\n";
+            continue;
+        }
+
+        switch (choice) {
+        case 1: 
+            sort(arr, arr + SIZE);
+            cout << "Массив отсортирован по возрастанию:\n";
+            for (int i = 0; i < SIZE; ++i) {
+                cout << "arr[" << i << "] = " << arr[i] << endl;
+            }
+            break;
+
+        case 2: 
+            sort(arr, arr + SIZE, greater<int>());
+            cout << "Массив отсортирован по убыванию:\n";
+            for (int i = 0; i < SIZE; ++i) {
+                cout << "arr[" << i << "] = " << arr[i] << endl;
+            }
+            break;
+
+        case 3: { 
+            int mult;
+            cout << "Введите множитель: ";
+            cin >> mult;
+            for (int i = 0; i < SIZE; ++i) {
+                arr[i] *= mult;
+            }
+            cout << "Массив после умножения на " << mult << ":\n";
+            for (int i = 0; i < SIZE; ++i) {
+                cout << "arr[" << i << "] = " << arr[i] << endl;
+            }
+            break;
+        }
+
+        case 4: { 
+            int add;
+            cout << "Введите слагаемое: ";
+            cin >> add;
+            for (int i = 0; i < SIZE; ++i) {
+                arr[i] += add;
+            }
+            cout << "Массив после сложения с " << add << ":\n";
+            for (int i = 0; i < SIZE; ++i) {
+                cout << "arr[" << i << "] = " << arr[i] << endl;
+            }
+            break;
+        }
+
+        case 5: { 
+            int div;
+            cout << "Введите делитель: ";
+            cin >> div;
+            if (div == 0) {
+                cout << "Ошибка: деление на ноль!\n";
+                break;
+            }
+            for (int i = 0; i < SIZE; ++i) {
+                arr[i] /= div;
+            }
+            cout << "Массив после деления на " << div << ":\n";
+            for (int i = 0; i < SIZE; ++i) {
+                cout << "arr[" << i << "] = " << arr[i] << endl;
+            }
+            break;
+        }
+
+        case 6: 
+            fill(arr, arr + SIZE, 0);
+            cout << "Массив обнулён:\n";
+            for (int i = 0; i < SIZE; ++i) {
+                cout << "arr[" << i << "] = " << arr[i] << endl;
+            }
+            break;
+
+        case 9: 
+            initializeArray();
+            cout << "Новые значения массива:\n";
+            for (int i = 0; i < SIZE; ++i) {
+                cout << "arr[" << i << "] = " << arr[i] << endl;
+            }
+            break;
+
+        case 0:
+            cout << "Выход из программы.\n";
+            return 0;
+
+        default:
+            cout << "Неверный пункт меню.\n";
+            break;
+        }
+    }
+
+    return 0;
+}
